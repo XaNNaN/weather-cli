@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"os"
 	"strings"
@@ -19,15 +18,7 @@ func main() {
 	if len(os.Args) > 1 {
 		city = strings.Join(os.Args[1:], " ")
 	} else {
-		// Запрашиваем у пользователя название города, если аргумент не указан.
-		fmt.Println("Enter the city name:")
-		reader := bufio.NewReader((os.Stdin))
-		input, err := reader.ReadString('\n')
-		if err != nil {
-			fmt.Println("Error reading input: ", err)
-			return
-		}
-		city = strings.TrimSpace(input)
+		city = "Moscow"
 	}
 
 	// Получаем данные о погоде
